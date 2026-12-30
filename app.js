@@ -80,6 +80,11 @@
   const sum = (rows) => cents(rows.reduce((s, r) => s + r[1], 0));
   const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a > 1 && a < 5 && (b < 12 || b > 14) ? few : many; };
   const CALC = {
+    // Усі варіанти пораховано під час збірки, у calculators.py: тут лише вибір
+    newfop($) {
+      const table = JSON.parse($("[data-newfop]").textContent);
+      return table[$("#nf-m").value][$("[name=nf]:checked").value];
+    },
     salary($) {
       const net = $("[name=sal]:checked").value === "net", v = digits($("#sal-sum").value), gross = net ? cents(v / 0.77) : v;
       const rows = [["Нараховано", gross], ...taxes(gross)];
@@ -136,9 +141,10 @@
     const $ = (s) => box.querySelector(s), show = (x) => (typeof x === "number" ? money(x).replace("-", "−") : x);
     const render = () => {
       const r = CALC[box.dataset.calc]($);
-      $(".lines").replaceChildren(...r.rows.map(([n, v]) => {
+      $(".lines").replaceChildren(...r.rows.map(([n, v, sub]) => {
         const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
         dt.textContent = n; dd.textContent = show(v); row.append(dt, dd);
+        if (sub) { const s = document.createElement("small"); s.textContent = sub; dt.append(s); }
         return row;
       }));
       $("[data-total]").textContent = show(r.total);
@@ -147,6 +153,8 @@
     };
     const day = $("[type=date]");
     if (day) day.value = kyivToday();
+    const month = $("#nf-m"), now = kyivToday().slice(0, 7);
+    if (month && [...month.options].some((o) => o.value === now)) month.value = now;
     box.querySelectorAll("[inputmode=numeric]").forEach((i) => numeric(i, render));
     box.querySelectorAll("[inputmode=decimal]").forEach((i) => i.addEventListener("input", render));
     box.querySelectorAll("select,[type=radio],[type=checkbox],[type=date]").forEach((i) => i.addEventListener("change", render));

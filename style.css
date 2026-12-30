@@ -100,6 +100,7 @@ mask:linear-gradient(#000 0 0) top/100% calc(100% - .5rem) no-repeat,conic-gradi
 .lines{margin:0;font-size:.98rem}
 .lines div{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0}
 .lines dd{margin:0;white-space:nowrap}
+.lines small{display:block;font-size:.88rem;line-height:1.4;color:var(--muted)}
 .lines dd,.total b,.year,.table td,.bar b,.day{font-feature-settings:"tnum"}
 .total{border-top:2px dashed var(--ink);margin-top:.7rem;padding-top:.9rem;display:flex;flex-direction:column}
 .total span{font-weight:500}
